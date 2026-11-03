@@ -5,15 +5,16 @@ import json
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 SOURCE = ROOT / "aug_teacher_20k"
 if not SOURCE.exists():
     SOURCE = ROOT / "Dataset" / "aug_teacher_20k"
 OUTPUT = SOURCE / "internal_split_raw16k"
-MANIFEST = json.loads((ROOT / "training" / "raw_16k_manifest.json").read_text())
+MANIFEST = json.loads((HERE / "raw_16k_manifest.json").read_text())
 SKIPPED = {
     json.loads(line)["id"]
-    for line in (ROOT / "training" / "skipped_over_limit.jsonl").open()
+    for line in (HERE / "skipped_over_limit.jsonl").open()
 }
 
 

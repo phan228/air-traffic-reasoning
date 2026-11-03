@@ -1,6 +1,6 @@
 # Raw trajectory LoRA training
 
-This folder contains the active native Windows training pipeline for `D:\Models\Llama-3.1-8B-Instruct` on Wissam's four RTX 5000 Ada GPUs. The model runs in BF16 with rank-16 LoRA on all linear layers. Each GPU processes one unpadded QA example; the four LoRA gradients are averaged through shared CPU memory before every optimizer update. The frozen model is replicated on each GPU. The training loss uses only completion tokens and computes vocabulary logits only where needed.
+This folder contains the native Windows training pipeline for `D:\Models\Llama-3.1-8B-Instruct` on Wissam's four RTX 5000 Ada GPUs. The model runs in BF16 with rank-16 LoRA on all linear layers. Each GPU processes one unpadded QA example; the four LoRA gradients are averaged through shared CPU memory before every optimizer update. The frozen model is replicated on each GPU. The training loss uses only completion tokens and computes vocabulary logits only where needed.
 
 The default paths in `prepare_raw.py`, `train_raw_lora.py`, and `run_raw_lora.ps1` refer to that Windows machine. For another machine, pass `--source`, `--model`, `--output`, and `--data` paths as appropriate, or edit the launcher. In this repository the dataset is at `aug_teacher_20k/`; the remote training copy is at `Dataset/aug_teacher_20k/`. The JSONL data files are stored with Git LFS.
 
@@ -17,7 +17,7 @@ Preparation on 2026-11-02 produced 16,107 train examples, 1,631 validation examp
 From PowerShell on the remote host:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\Projects\AirTrafficLLM\training\run_raw_lora.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\Projects\AirTrafficLLM\training\raw_trajectory_llm\run_raw_lora.ps1
 ```
 
 The first full run (`v1`) improved validation loss through step 800, then produced non-finite losses between steps 881 and 890 and stopped after step 1120. Checkpoints at steps 900 and later are invalid. The current launcher resumes from the **last healthy checkpoint at step 800** into `runs\raw_lora_4gpu_v2`, halves the peak learning rate to `5e-5`, clips the averaged LoRA gradient norm at 1.0, skips and logs a non-finite step, and aborts if five such steps occur. The earlier run remains available for diagnosis; do not resume from its checkpoints after step 800.
@@ -30,7 +30,7 @@ Choose the latest complete `checkpoint-stepNNNNNN` directory, then run:
 
 ```powershell
 & D:\Projects\AirTrafficLLM\envs\finetune-test\python.exe `
-  D:\Projects\AirTrafficLLM\training\train_raw_lora.py `
+  D:\Projects\AirTrafficLLM\training\raw_trajectory_llm\train_raw_lora.py `
   --output D:\Projects\AirTrafficLLM\runs\raw_lora_4gpu_v2 `
   --resume D:\Projects\AirTrafficLLM\runs\raw_lora_4gpu_v2\checkpoint-stepNNNNNN `
   --epochs 1 --lr 5e-5 --max-grad-norm 1.0 --max-nonfinite-steps 5 `

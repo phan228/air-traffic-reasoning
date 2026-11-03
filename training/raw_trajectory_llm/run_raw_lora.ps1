@@ -1,6 +1,6 @@
 $project = 'D:\Projects\AirTrafficLLM'
 $python = Join-Path $project 'envs\finetune-test\python.exe'
-$trainer = Join-Path $project 'training\train_raw_lora.py'
+$trainer = Join-Path $PSScriptRoot 'train_raw_lora.py'
 $output = Join-Path $project 'runs\raw_lora_4gpu_v2'
 $resume = Join-Path $project 'runs\raw_lora_4gpu_v1\checkpoint-step000800'
 $log = Join-Path $project 'runs\raw_lora_4gpu_v2.log'
