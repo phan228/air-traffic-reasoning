@@ -1,0 +1,44 @@
+# Raw trajectory LoRA training
+
+This folder contains the active native Windows training pipeline for `D:\Models\Llama-3.1-8B-Instruct` on Wissam's four RTX 5000 Ada GPUs. The model runs in BF16 with rank-16 LoRA on all linear layers. Each GPU processes one unpadded QA example; the four LoRA gradients are averaged through shared CPU memory before every optimizer update. The frozen model is replicated on each GPU. The training loss uses only completion tokens and computes vocabulary logits only where needed.
+
+The default paths in `prepare_raw.py`, `train_raw_lora.py`, and `run_raw_lora.ps1` refer to that Windows machine. For another machine, pass `--source`, `--model`, `--output`, and `--data` paths as appropriate, or edit the launcher. In this repository the dataset is at `aug_teacher_20k/`; the remote training copy is at `Dataset/aug_teacher_20k/`. The JSONL data files are stored with Git LFS.
+
+`export_internal_split.py` recreates the shareable raw and summary JSONL train/validation/test files using `raw_16k_manifest.json` and `skipped_over_limit.jsonl`. Run it from a clone with the LFS data downloaded. The output is intentionally excluded from Git because it duplicates the source dataset.
+
+## Prepared data
+
+`prepare_raw.py` tokenizes `Dataset\aug_teacher_20k\raw.jsonl` once into `processed\raw_16k`. August 12 and 25 form an **internal validation** split; August 6 and 20 form an **internal test** split. All QA pairs from a scene remain together. The separate official validation and test days described in the dataset README were not supplied. Records longer than 16,384 tokens, counting prompt and completion, are skipped and listed in `skipped_over_limit.jsonl`. No coordinate table is truncated.
+
+Preparation on 2026-11-02 produced 16,107 train examples, 1,631 validation examples, 1,613 internal test examples, and 191 skipped examples. All three sets have zero overlapping scene IDs. The trainer reads only the train and validation folders; the test folder remains untouched until final evaluation. The source SHA-256 in `manifest.json` matches the local raw JSONL.
+
+## Full run
+
+From PowerShell on the remote host:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\Projects\AirTrafficLLM\training\run_raw_lora.ps1
+```
+
+The first full run (`v1`) improved validation loss through step 800, then produced non-finite losses between steps 881 and 890 and stopped after step 1120. Checkpoints at steps 900 and later are invalid. The current launcher resumes from the **last healthy checkpoint at step 800** into `runs\raw_lora_4gpu_v2`, halves the peak learning rate to `5e-5`, clips the averaged LoRA gradient norm at 1.0, skips and logs a non-finite step, and aborts if five such steps occur. The earlier run remains available for diagnosis; do not resume from its checkpoints after step 800.
+
+The current script writes `runs\raw_lora_4gpu_v2.log`, `runs\raw_lora_4gpu_v2\history.jsonl`, and adapter/optimizer/RNG checkpoints every 100 steps. One epoch has 4,027 synchronized optimizer steps with effective batch size 4 except the final step, which uses the remaining three examples. It evaluates token-weighted completion loss on a fixed, bucket-stratified sample of 128 validation examples before training and every 100 steps. The scheduler retains the 3% warmup and cosine decay from the original run.
+
+## Resume
+
+Choose the latest complete `checkpoint-stepNNNNNN` directory, then run:
+
+```powershell
+& D:\Projects\AirTrafficLLM\envs\finetune-test\python.exe `
+  D:\Projects\AirTrafficLLM\training\train_raw_lora.py `
+  --output D:\Projects\AirTrafficLLM\runs\raw_lora_4gpu_v2 `
+  --resume D:\Projects\AirTrafficLLM\runs\raw_lora_4gpu_v2\checkpoint-stepNNNNNN `
+  --epochs 1 --lr 5e-5 --max-grad-norm 1.0 --max-nonfinite-steps 5 `
+  --eval-samples 128 --eval-every 100 --save-every 100 --log-every 10
+```
+
+Resume checks the prepared-data manifest and training hyperparameters, restores all four workers' adapter, optimizer, and RNG states, and reconstructs the deterministic training order. The checkpoint path must refer to a completed directory without the `.tmp` suffix.
+
+## Verification and limits
+
+A five-step four-GPU smoke run passed training, validation, checkpoint creation, and resume. After adding the internal test split, a separate two-step smoke run on a seven-example subset passed the final partial batch of three examples, validation, and checkpoint creation. After the first full run became non-finite, a three-step recovery probe from checkpoint 800 passed with finite loss and gradient clipping. The test artifacts are in `Archive\2026-11-02-finetune-tests`. This does not measure model quality. Validation currently monitors teacher-forced answer loss; task accuracy and comparison with baselines should use the separate evaluation pipeline. Windows xFormers may print a missing-Triton warning; CUTLASS attention works without Triton.

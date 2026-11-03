@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+envs/
+processed/
+runs/
+aug_teacher_20k/internal_split_raw16k/

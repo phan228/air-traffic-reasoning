@@ -1,0 +1,93 @@
+{
+  "source": "D:\\Projects\\AirTrafficLLM\\Dataset\\aug_teacher_20k\\raw.jsonl",
+  "source_sha256": "6e5dcd41d8d51114e60c08abe2abe180628fc3c8b6af65e0178afa8b8fdcfb71",
+  "model": "D:/Models/Llama-3.1-8B-Instruct",
+  "max_length": 16384,
+  "validation_days": [
+    "2026-08-12",
+    "2026-08-25"
+  ],
+  "test_days": [
+    "2026-08-06",
+    "2026-08-20"
+  ],
+  "source_records_processed": 19542,
+  "skipped_over_limit": 191,
+  "splits": {
+    "train": {
+      "count": 16107,
+      "scenes": 9791,
+      "days": {
+        "2026-08-01": 775,
+        "2026-08-02": 810,
+        "2026-08-03": 821,
+        "2026-08-05": 838,
+        "2026-08-07": 868,
+        "2026-08-08": 817,
+        "2026-08-09": 853,
+        "2026-08-11": 802,
+        "2026-08-14": 781,
+        "2026-08-15": 820,
+        "2026-08-16": 806,
+        "2026-08-17": 814,
+        "2026-08-18": 780,
+        "2026-08-21": 835,
+        "2026-08-23": 754,
+        "2026-08-24": 810,
+        "2026-08-26": 757,
+        "2026-08-27": 809,
+        "2026-08-29": 791,
+        "2026-08-31": 766
+      },
+      "buckets": {
+        "pair": 2432,
+        "probe": 844,
+        "risk": 3089,
+        "scene": 2413,
+        "single": 2480,
+        "situation": 4849
+      },
+      "tokens_total": 138962999,
+      "median_tokens": 9550,
+      "max_tokens": 16373
+    },
+    "val": {
+      "count": 1631,
+      "scenes": 979,
+      "days": {
+        "2026-08-12": 854,
+        "2026-08-25": 777
+      },
+      "buckets": {
+        "pair": 236,
+        "probe": 74,
+        "risk": 290,
+        "scene": 255,
+        "single": 279,
+        "situation": 497
+      },
+      "tokens_total": 14619705,
+      "median_tokens": 9694,
+      "max_tokens": 16380
+    },
+    "test": {
+      "count": 1613,
+      "scenes": 983,
+      "days": {
+        "2026-08-06": 828,
+        "2026-08-20": 785
+      },
+      "buckets": {
+        "pair": 227,
+        "probe": 75,
+        "risk": 303,
+        "scene": 245,
+        "single": 263,
+        "situation": 500
+      },
+      "tokens_total": 13088370,
+      "median_tokens": 8452,
+      "max_tokens": 16375
+    }
+  }
+}
