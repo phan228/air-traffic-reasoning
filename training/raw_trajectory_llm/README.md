@@ -42,3 +42,13 @@ Resume checks the prepared-data manifest and training hyperparameters, restores 
 ## Verification and limits
 
 A five-step four-GPU smoke run passed training, validation, checkpoint creation, and resume. After adding the internal test split, a separate two-step smoke run on a seven-example subset passed the final partial batch of three examples, validation, and checkpoint creation. After the first full run became non-finite, a three-step recovery probe from checkpoint 800 passed with finite loss and gradient clipping. The test artifacts are in `Archive\2026-11-02-finetune-tests`. This does not measure model quality. Validation currently monitors teacher-forced answer loss; task accuracy and comparison with baselines should use the separate evaluation pipeline. Windows xFormers may print a missing-Triton warning; CUTLASS attention works without Triton.
+
+## Training objective
+
+The model minimizes next-token cross-entropy on the assistant completion only. For each example, `example_loss()` averages over its answer tokens; the four worker gradients are then averaged, giving each example equal weight regardless of answer length. The trajectory prompt is conditioning context. The structured `value` field is never used in the training loss. The 128-example validation NLL logged during training is weighted by answer-token count, so its averaging differs slightly from the training objective.
+
+## Answer evaluation
+
+`evaluate_raw.py` generates one answer per example from the best sampled-validation checkpoint (step 4,000), using greedy decoding with a 192-token cap. `run_eval.ps1` launches four GPU workers over the full internal validation and test splits. `score_raw.py` compares the answer's primary structured fact with the dataset's `value` field. It scores an example only when the same parser recovers that fact from the reference answer; parser coverage is reported alongside accuracy. Complex prose questions with no structured label remain unscored. Some compound questions are scored on their available structured fields rather than every claim in the answer. Text token F1 is reported separately as a similarity measure, not correctness. `plot_results.py` creates the evaluation figures. The internal test split is evaluated once after selecting step 4,000 using validation loss.
+
+The remote evaluation environment uses PyTorch 2.9.1+cu126, Transformers 5.22.1, PEFT 0.21.2, xFormers 0.0.33.post2, and NumPy 2.4.6. Plotting was done separately with Matplotlib 3.10.8.
