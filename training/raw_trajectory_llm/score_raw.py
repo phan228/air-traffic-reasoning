@@ -319,6 +319,11 @@ def main():
             scored = equal(t, extracted_ref, want)
             extracted_pred = extract(t, p["prediction"], value, question)
             correct = equal(t, extracted_pred, want) if scored else None
+            user_text = truth["prompt"][-1]["content"]
+            scene_text, separator, asked_text = user_text.rpartition("\n\nQuestion:")
+            if not separator: raise ValueError(f"Question boundary missing: {truth['id']}")
+            allowed_ac = set(ac_ids(scene_text)) | set(ac_ids(asked_text))
+            unknown_ac = sorted(set(ac_ids(p["prediction"])) - allowed_ac)
             rows.append({
                 "split": split, "id": truth["id"], "scene_id": truth["scene_id"],
                 "type": t, "bucket": truth["bucket"], "future": truth["future"],
@@ -328,6 +333,7 @@ def main():
                 "token_f1": token_f1(p["prediction"], ref),
                 "prompt_tokens": p["prompt_tokens"], "generated_tokens": p["generated_tokens"],
                 "eos": p["eos"],
+                "unknown_aircraft_ids": unknown_ac,
             })
     expected_n = {"val": 1631, "test": 1613}
     for split, count in expected_n.items():

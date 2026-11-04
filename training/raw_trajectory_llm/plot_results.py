@@ -83,15 +83,16 @@ def bucket_accuracy(folder, metrics):
                                  yerr=[[max(0, 100*(row["accuracy"]-low))],
                                        [max(0, 100*(high-row["accuracy"]))]],
                                  color="#263238", capsize=2, fmt="none", linewidth=1)
-                axes[0].text(bar.get_x() + bar.get_width()/2, bar.get_height()+2,
-                             f"{row['correct']}/{row['scored']}", ha="center", va="bottom", fontsize=8)
+                axes[0].text(bar.get_x() + bar.get_width()/2, 2,
+                             f"{row['correct']}/{row['scored']}", ha="center", va="bottom",
+                             rotation=90, color="white", fontsize=8)
         axes[1].bar(positions + offset, [r["coverage"] * 100 for r in rows], width, color=color)
     axes[0].set_ylim(0, 110)
     axes[0].set_ylabel("Primary fact accuracy (%)")
     axes[0].legend(frameon=False)
     axes[0].grid(axis="y", color=GRID)
     axes[0].set_axisbelow(True)
-    axes[0].set_title("Correct / scored examples shown above bars; whiskers are 95% Wilson intervals", fontsize=10)
+    axes[0].set_title("Correct / scored shown inside bars; whiskers are 95% Wilson intervals", fontsize=10)
     axes[1].set_ylim(0, 105)
     axes[1].set_ylabel("Coverage (%)")
     axes[1].set_xticks(positions, [b.title() for b in buckets])

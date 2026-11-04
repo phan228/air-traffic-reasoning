@@ -1,0 +1,137 @@
+{"event": "start", "start_step": 0, "total_steps": 4027, "train_examples": 16107, "val_examples": 1631, "world_size": 4}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 0, "token_nll": 2.025389}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.264462809917356e-07, "mean_loss": 2.37443, "step": 1, "step_seconds": 17.53, "tokens": 44204}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.264462809917356e-06, "mean_loss": 2.167316, "step": 10, "step_seconds": 17.33, "tokens": 27219}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 1.652892561983471e-05, "mean_loss": 2.049116, "step": 20, "step_seconds": 16.59, "tokens": 32152}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 2.4793388429752065e-05, "mean_loss": 1.78717, "step": 30, "step_seconds": 21.75, "tokens": 37273}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 3.305785123966942e-05, "mean_loss": 1.538961, "step": 40, "step_seconds": 13.78, "tokens": 34920}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 4.132231404958678e-05, "mean_loss": 1.400697, "step": 50, "step_seconds": 13.77, "tokens": 33908}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 4.958677685950413e-05, "mean_loss": 1.365892, "step": 60, "step_seconds": 13.09, "tokens": 40384}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 5.785123966942149e-05, "mean_loss": 1.06474, "step": 70, "step_seconds": 15.0, "tokens": 45982}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 6.611570247933885e-05, "mean_loss": 1.450001, "step": 80, "step_seconds": 15.3, "tokens": 47389}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 7.43801652892562e-05, "mean_loss": 1.297862, "step": 90, "step_seconds": 16.62, "tokens": 50553}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.264462809917356e-05, "mean_loss": 1.199833, "step": 100, "step_seconds": 15.39, "tokens": 35522}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 100, "token_nll": 1.117435}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000100", "step": 100}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.090909090909092e-05, "mean_loss": 0.948839, "step": 110, "step_seconds": 15.02, "tokens": 47909}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.917355371900826e-05, "mean_loss": 1.169577, "step": 120, "step_seconds": 12.22, "tokens": 42517}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.999906847125422e-05, "mean_loss": 1.153722, "step": 130, "step_seconds": 12.45, "tokens": 42455}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.99952842018222e-05, "mean_loss": 1.045612, "step": 140, "step_seconds": 17.89, "tokens": 32141}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.998858921577099e-05, "mean_loss": 0.813292, "step": 150, "step_seconds": 15.89, "tokens": 36786}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.997898394619505e-05, "mean_loss": 0.927396, "step": 160, "step_seconds": 11.56, "tokens": 31448}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.996646901445326e-05, "mean_loss": 0.755396, "step": 170, "step_seconds": 14.31, "tokens": 44218}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.995104523012862e-05, "mean_loss": 0.802667, "step": 180, "step_seconds": 20.61, "tokens": 37382}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.993271359097607e-05, "mean_loss": 0.876207, "step": 190, "step_seconds": 14.14, "tokens": 43070}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.991147528285779e-05, "mean_loss": 0.939319, "step": 200, "step_seconds": 14.83, "tokens": 34489}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 200, "token_nll": 0.914495}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000200", "step": 200}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.988733167966658e-05, "mean_loss": 0.779461, "step": 210, "step_seconds": 11.91, "tokens": 24716}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.986028434323693e-05, "mean_loss": 0.684348, "step": 220, "step_seconds": 13.55, "tokens": 33443}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.983033502324401e-05, "mean_loss": 0.601831, "step": 230, "step_seconds": 11.77, "tokens": 30503}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.979748565709048e-05, "mean_loss": 0.946301, "step": 240, "step_seconds": 21.05, "tokens": 44019}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.976173836978118e-05, "mean_loss": 0.617718, "step": 250, "step_seconds": 15.77, "tokens": 34439}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.972309547378561e-05, "mean_loss": 0.892913, "step": 260, "step_seconds": 17.08, "tokens": 47574}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.968155946888841e-05, "mean_loss": 0.821565, "step": 270, "step_seconds": 11.83, "tokens": 21720}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.96371330420276e-05, "mean_loss": 0.740768, "step": 280, "step_seconds": 16.22, "tokens": 41035}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.958981906712077e-05, "mean_loss": 0.903714, "step": 290, "step_seconds": 13.58, "tokens": 27654}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.953962060487914e-05, "mean_loss": 0.639003, "step": 300, "step_seconds": 11.08, "tokens": 23227}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 300, "token_nll": 0.852232}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000300", "step": 300}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.948654090260972e-05, "mean_loss": 1.012072, "step": 310, "step_seconds": 14.41, "tokens": 35512}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.9430583394005e-05, "mean_loss": 1.006999, "step": 320, "step_seconds": 12.94, "tokens": 36547}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.9371751698921e-05, "mean_loss": 0.684067, "step": 330, "step_seconds": 16.3, "tokens": 43188}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.931004962314305e-05, "mean_loss": 1.068368, "step": 340, "step_seconds": 12.8, "tokens": 23303}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.924548115813963e-05, "mean_loss": 0.790435, "step": 350, "step_seconds": 14.53, "tokens": 36249}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.917805048080407e-05, "mean_loss": 0.793131, "step": 360, "step_seconds": 14.84, "tokens": 37368}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.910776195318448e-05, "mean_loss": 0.801496, "step": 370, "step_seconds": 17.42, "tokens": 36657}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.903462012220146e-05, "mean_loss": 1.033014, "step": 380, "step_seconds": 20.62, "tokens": 32226}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.895862971935404e-05, "mean_loss": 0.7374, "step": 390, "step_seconds": 17.92, "tokens": 47575}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.887979566041356e-05, "mean_loss": 0.95983, "step": 400, "step_seconds": 17.14, "tokens": 37525}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 400, "token_nll": 0.805573}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000400", "step": 400}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.879812304510566e-05, "mean_loss": 0.851145, "step": 410, "step_seconds": 18.09, "tokens": 37853}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.871361715678045e-05, "mean_loss": 0.801592, "step": 420, "step_seconds": 18.06, "tokens": 28415}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.862628346207066e-05, "mean_loss": 0.845912, "step": 430, "step_seconds": 21.0, "tokens": 43740}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.853612761053804e-05, "mean_loss": 0.717929, "step": 440, "step_seconds": 16.67, "tokens": 38753}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.844315543430789e-05, "mean_loss": 0.715606, "step": 450, "step_seconds": 11.09, "tokens": 22858}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.834737294769178e-05, "mean_loss": 0.625033, "step": 460, "step_seconds": 18.06, "tokens": 42558}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.82487863467985e-05, "mean_loss": 0.941033, "step": 470, "step_seconds": 19.33, "tokens": 43678}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.814740200913321e-05, "mean_loss": 0.788373, "step": 480, "step_seconds": 19.5, "tokens": 48939}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.804322649318492e-05, "mean_loss": 0.587677, "step": 490, "step_seconds": 13.03, "tokens": 26613}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.793626653800219e-05, "mean_loss": 0.812044, "step": 500, "step_seconds": 14.25, "tokens": 22954}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 500, "token_nll": 0.77731}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000500", "step": 500}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.782652906275724e-05, "mean_loss": 0.732667, "step": 510, "step_seconds": 16.94, "tokens": 29133}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.771402116629823e-05, "mean_loss": 0.697336, "step": 520, "step_seconds": 9.49, "tokens": 21988}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.759875012669022e-05, "mean_loss": 0.661662, "step": 530, "step_seconds": 11.62, "tokens": 25342}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.748072340074424e-05, "mean_loss": 0.88265, "step": 540, "step_seconds": 16.69, "tokens": 31198}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.735994862353485e-05, "mean_loss": 0.845169, "step": 550, "step_seconds": 13.3, "tokens": 33102}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.723643360790642e-05, "mean_loss": 0.603003, "step": 560, "step_seconds": 16.17, "tokens": 39589}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.711018634396761e-05, "mean_loss": 0.59028, "step": 570, "step_seconds": 12.78, "tokens": 36759}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.698121499857443e-05, "mean_loss": 0.693448, "step": 580, "step_seconds": 18.09, "tokens": 43171}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.684952791480208e-05, "mean_loss": 0.715356, "step": 590, "step_seconds": 15.73, "tokens": 40186}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.671513361140513e-05, "mean_loss": 0.657967, "step": 600, "step_seconds": 11.42, "tokens": 24220}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 600, "token_nll": 0.760425}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000600", "step": 600}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.657804078226648e-05, "mean_loss": 0.584583, "step": 610, "step_seconds": 16.55, "tokens": 37051}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.6438258295835e-05, "mean_loss": 0.671302, "step": 620, "step_seconds": 15.62, "tokens": 35045}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.629579519455174e-05, "mean_loss": 0.821381, "step": 630, "step_seconds": 15.44, "tokens": 33446}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.615066069426508e-05, "mean_loss": 0.899758, "step": 640, "step_seconds": 13.41, "tokens": 32203}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.600286418363452e-05, "mean_loss": 0.665414, "step": 650, "step_seconds": 13.81, "tokens": 31168}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.585241522352332e-05, "mean_loss": 0.806873, "step": 660, "step_seconds": 14.28, "tokens": 25313}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.569932354638002e-05, "mean_loss": 0.712667, "step": 670, "step_seconds": 14.36, "tokens": 32951}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.554359905560886e-05, "mean_loss": 0.536996, "step": 680, "step_seconds": 15.69, "tokens": 30177}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.53852518249292e-05, "mean_loss": 0.791778, "step": 690, "step_seconds": 10.12, "tokens": 23597}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.52242920977237e-05, "mean_loss": 0.788862, "step": 700, "step_seconds": 14.56, "tokens": 33574}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 700, "token_nll": 0.751112}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000700", "step": 700}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.506073028637583e-05, "mean_loss": 0.594391, "step": 710, "step_seconds": 14.33, "tokens": 35874}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.489457697159624e-05, "mean_loss": 0.53523, "step": 720, "step_seconds": 14.69, "tokens": 17538}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.472584290173829e-05, "mean_loss": 0.82503, "step": 730, "step_seconds": 11.25, "tokens": 26439}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.45545389921028e-05, "mean_loss": 0.678936, "step": 740, "step_seconds": 16.28, "tokens": 30343}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.438067632423185e-05, "mean_loss": 0.797247, "step": 750, "step_seconds": 13.45, "tokens": 26481}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.420426614519203e-05, "mean_loss": 0.822692, "step": 760, "step_seconds": 15.14, "tokens": 39744}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.402531986684682e-05, "mean_loss": 0.991559, "step": 770, "step_seconds": 12.84, "tokens": 34652}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.38438490651183e-05, "mean_loss": 0.864759, "step": 780, "step_seconds": 12.91, "tokens": 34661}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.365986547923851e-05, "mean_loss": 0.611383, "step": 790, "step_seconds": 15.88, "tokens": 36814}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.347338101098977e-05, "mean_loss": 0.816292, "step": 800, "step_seconds": 17.91, "tokens": 32718}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 800, "token_nll": 0.72353}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000800", "step": 800}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.328440772393501e-05, "mean_loss": 0.594052, "step": 810, "step_seconds": 17.58, "tokens": 42254}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.309295784263725e-05, "mean_loss": 0.823039, "step": 820, "step_seconds": 15.34, "tokens": 42405}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.289904375186879e-05, "mean_loss": 0.652501, "step": 830, "step_seconds": 16.05, "tokens": 40575}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.270267799581019e-05, "mean_loss": 0.636281, "step": 840, "step_seconds": 14.12, "tokens": 36473}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.25038732772386e-05, "mean_loss": 0.59802, "step": 850, "step_seconds": 15.78, "tokens": 29370}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.230264245670615e-05, "mean_loss": 0.660915, "step": 860, "step_seconds": 13.55, "tokens": 28552}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.209899855170799e-05, "mean_loss": 0.894354, "step": 870, "step_seconds": 14.06, "tokens": 34661}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.18929547358402e-05, "mean_loss": 0.674875, "step": 880, "step_seconds": 14.67, "tokens": 34446}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.168452433794754e-05, "mean_loss": NaN, "step": 890, "step_seconds": 13.33, "tokens": 44188}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.14737208412613e-05, "mean_loss": NaN, "step": 900, "step_seconds": 16.45, "tokens": 41721}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 900, "token_nll": NaN}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step000900", "step": 900}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.1260557882527e-05, "mean_loss": NaN, "step": 910, "step_seconds": 13.06, "tokens": 29127}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.104504925112231e-05, "mean_loss": NaN, "step": 920, "step_seconds": 16.27, "tokens": 32469}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.082720888816497e-05, "mean_loss": NaN, "step": 930, "step_seconds": 14.52, "tokens": 41349}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.060705088561099e-05, "mean_loss": NaN, "step": 940, "step_seconds": 13.81, "tokens": 43266}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.038458948534298e-05, "mean_loss": NaN, "step": 950, "step_seconds": 20.88, "tokens": 44869}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 9.015983907824891e-05, "mean_loss": NaN, "step": 960, "step_seconds": 13.84, "tokens": 35713}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.993281420329123e-05, "mean_loss": NaN, "step": 970, "step_seconds": 14.19, "tokens": 35275}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.970352954656623e-05, "mean_loss": NaN, "step": 980, "step_seconds": 20.03, "tokens": 50303}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.947199994035401e-05, "mean_loss": NaN, "step": 990, "step_seconds": 15.53, "tokens": 43825}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.923824036215915e-05, "mean_loss": NaN, "step": 1000, "step_seconds": 14.34, "tokens": 33962}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 1000, "token_nll": NaN}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step001000", "step": 1000}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.900226593374161e-05, "mean_loss": NaN, "step": 1010, "step_seconds": 14.7, "tokens": 26635}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.876409192013868e-05, "mean_loss": NaN, "step": 1020, "step_seconds": 9.67, "tokens": 26114}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.852373372867743e-05, "mean_loss": NaN, "step": 1030, "step_seconds": 12.97, "tokens": 26627}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.828120690797799e-05, "mean_loss": NaN, "step": 1040, "step_seconds": 12.7, "tokens": 23592}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.80365271469478e-05, "mean_loss": NaN, "step": 1050, "step_seconds": 15.33, "tokens": 32085}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.778971027376658e-05, "mean_loss": NaN, "step": 1060, "step_seconds": 11.25, "tokens": 33802}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.754077225486253e-05, "mean_loss": NaN, "step": 1070, "step_seconds": 14.14, "tokens": 40472}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.728972919387948e-05, "mean_loss": NaN, "step": 1080, "step_seconds": 12.84, "tokens": 32502}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.703659733063501e-05, "mean_loss": NaN, "step": 1090, "step_seconds": 14.92, "tokens": 32548}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.67813930400701e-05, "mean_loss": NaN, "step": 1100, "step_seconds": 11.91, "tokens": 34023}
+{"answer_tokens": 9578, "event": "validation", "examples": 128, "step": 1100, "token_nll": NaN}
+{"event": "checkpoint", "path": "D:\\Projects\\AirTrafficLLM\\runs\\raw_lora_4gpu_v1\\checkpoint-step001100", "step": 1100}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.652413283118969e-05, "mean_loss": NaN, "step": 1110, "step_seconds": 12.28, "tokens": 21621}
+{"epoch": 1, "event": "train", "examples": 4, "lr": 8.626483334599478e-05, "mean_loss": NaN, "step": 1120, "step_seconds": 5.5, "tokens": 21576}

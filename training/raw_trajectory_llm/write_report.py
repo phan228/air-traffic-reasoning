@@ -31,6 +31,7 @@ def main():
     by_future = {r["group"]: r for r in metrics["split_future"]}
     rows = [json.loads(line) for line in (folder / "scored_predictions.jsonl").open()]
     capped = Counter(r["split"] for r in rows if not r["eos"])
+    unknown_ac = Counter(r["split"] for r in rows if r["unknown_aircraft_ids"])
     lines = [
         "# Raw trajectory LoRA evaluation — step 4,000",
         "",
@@ -48,8 +49,8 @@ def main():
         "",
         "## Overall results",
         "",
-        "| Split | Correct / scored | Accuracy | 95% Wilson interval | Coverage | Token F1 | Reached 192-token cap |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Split | Correct / scored | Accuracy | 95% Wilson interval | Coverage | Token F1 | Reached 192-token cap | Unknown aircraft IDs |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for split in ("val", "test"):
         r = by_split[split]
@@ -57,7 +58,7 @@ def main():
         lines.append(f"| {split.title()} | {r['correct']}/{r['scored']} | {percent(r['accuracy'])} | "
                      f"{percent(low)}–{percent(high)} | {percent(r['coverage'])} "
                      f"({r['scored']}/{r['total']}) | {r['mean_token_f1']:.3f} | "
-                     f"{capped[split]}/{r['total']} |")
+                     f"{capped[split]}/{r['total']} | {unknown_ac[split]}/{r['total']} |")
     lines += ["", "## Accuracy by question bucket", "",
               "| Bucket | Validation correct / scored | Validation accuracy | Test correct / scored | Test accuracy | Test coverage |",
               "|---|---:|---:|---:|---:|---:|"]
@@ -77,6 +78,26 @@ def main():
             lines.append(f"| {split.title()} | {kind.title()} | {r['correct']}/{r['scored']} | "
                          f"{percent(r['accuracy']) if r['accuracy'] is not None else '—'} | "
                          f"{percent(r['coverage'])} |")
+    test_types = {r["group"].split(" / ", 1)[1]: r for r in metrics["split_type"]
+                  if r["group"].startswith("test / ")}
+    lines += [
+        "", "## Main findings", "",
+        f"- Test primary-fact accuracy was {percent(by_split['test']['accuracy'])}; validation was "
+        f"{percent(by_split['val']['accuracy'])}. Their 95% intervals overlap, so the difference should not be "
+        "interpreted as a clear gain on test.",
+        f"- Multi-aircraft reasoning was hardest: risk questions scored "
+        f"{percent(by_bucket['test / risk']['accuracy'])} and pair questions "
+        f"{percent(by_bucket['test / pair']['accuracy'])}, compared with "
+        f"{percent(by_bucket['test / scene']['accuracy'])} for scene questions.",
+        f"- Test current and future questions were similar at "
+        f"{percent(by_future['test / current']['accuracy'])} and "
+        f"{percent(by_future['test / future']['accuracy'])}, respectively.",
+        f"- The extrapolated closest-approach question type E1-1 scored "
+        f"{test_types['E1-1']['correct']}/{test_types['E1-1']['scored']} for its distance-and-time fact. "
+        "The model often produced plausible prose with incorrect numbers.",
+        "- The probe bucket's 100% result applies only to the scorable subset, mainly negative-control questions. "
+        "Its coverage is low and does not establish 100% performance on all probe questions.",
+    ]
     lines += [
         "", "## Interpretation and limits", "",
         "- The reported accuracy covers the primary structured fact. Extra numbers and explanations can still be wrong, "
@@ -87,6 +108,9 @@ def main():
         "official holdout days described in the source README were not supplied.",
         "- No raw-trajectory zero-shot, text-summary, or image baseline results are included here, so these numbers "
         "do not establish a gain over those baselines.",
+        "- Windows Task Scheduler returned a nonzero launcher result after generation. All four worker files contained "
+        "their expected record counts, every JSON record parsed, and all 3,244 IDs matched the split files; no worker "
+        "runtime error appeared in their logs. The reported metrics use these complete outputs.",
         "", "## Files", "",
         "- `validation_loss.png` and `.pdf`: training validation NLL.",
         "- `accuracy_by_bucket.png` and `.pdf`: bucket accuracy and scorer coverage.",
