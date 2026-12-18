@@ -1,0 +1,14 @@
+torch>=2.5
+transformers>=4.57
+peft>=0.17
+accelerate>=1.0
+numpy>=2.0
+pandas>=2.2
+pyarrow>=15
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
+pillow>=10
+tqdm>=4.66
+openai>=1.40        # teacher rewrite only
+sentencepiece       # Flan-T5 tokenizer
