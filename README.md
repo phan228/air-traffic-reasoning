@@ -1,4 +1,4 @@
-# Air Traffic Question Answering with Trajectory-Conditioned LLMs
+# Language-Based Reasoning over Dynamic Air Traffic Scenes
 
 Course project (CSCI 6907) by Seokbin Yoon, Emad Rashidi, and Ngoc Phan, The George Washington University.
 
